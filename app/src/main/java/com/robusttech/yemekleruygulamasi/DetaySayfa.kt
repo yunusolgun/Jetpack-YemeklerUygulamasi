@@ -25,6 +25,7 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.robusttech.yemekleruygulamasi.entitiy.Yemekler
 import com.robusttech.yemekleruygulamasi.ui.theme.AnaRenk
 import com.robusttech.yemekleruygulamasi.ui.theme.YemeklerUygulamasiTheme
 

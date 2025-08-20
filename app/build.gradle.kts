@@ -58,8 +58,12 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
 
-    // Jetpack Compose integration
+    // Jetpack Compose integration  - and ViewModel
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.gson)
+
+    //LiveData
+    implementation(libs.androidx.runtime.livedata)
+
 }
