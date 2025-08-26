@@ -1,6 +1,7 @@
 package com.robusttech.yemekleruygulamasi
 
 import android.annotation.SuppressLint
+import android.app.Application
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -51,6 +53,7 @@ import com.robusttech.yemekleruygulamasi.entitiy.Yemekler
 import com.robusttech.yemekleruygulamasi.ui.theme.AnaRenk
 import com.robusttech.yemekleruygulamasi.ui.theme.YemeklerUygulamasiTheme
 import com.robusttech.yemekleruygulamasi.viewmodel.AnasayfaViewModel
+import com.robusttech.yemekleruygulamasi.viewmodel.AnasayfaViewModelFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,7 +101,10 @@ fun SayfaGecisleri() {
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter", "DiscouragedApi")
 @Composable
 fun Anasayfa(navController: NavController) {
-    val viewModel: AnasayfaViewModel = viewModel()
+    val context = LocalContext.current
+    val viewModel: AnasayfaViewModel = viewModel(
+        factory = AnasayfaViewModelFactory(context.applicationContext as Application)
+    )
     val yemekListesi = viewModel.yemeklerListesi.observeAsState(listOf())
 
     Scaffold(
